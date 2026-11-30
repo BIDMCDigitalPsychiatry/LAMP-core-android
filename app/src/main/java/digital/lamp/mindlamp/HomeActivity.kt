@@ -238,6 +238,8 @@ class HomeActivity : AppCompatActivity() {
                 handler: SslErrorHandler,
                 error: SslError?
             ) {
+                // Never load a page whose certificate fails validation
+                handler.cancel()
                 showApiErrorAlert(getString(R.string.server_unreachable))
             }
 
