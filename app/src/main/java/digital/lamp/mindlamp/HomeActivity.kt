@@ -1104,12 +1104,9 @@ class HomeActivity : AppCompatActivity() {
             AppState.session.refreshToken = ""
         }
         AppState.session.userId = identity.id
-        if (!loginServerAddress.contains("https://") && !loginServerAddress.contains(
-                "http://"
-            )
-        ) {
-            AppState.session.serverAddress = "https://$loginServerAddress"
-        } else AppState.session.serverAddress = loginServerAddress
+        // Always use https, even if an http:// address was typed: plain http is turned off (usesCleartextTraffic)
+        AppState.session.serverAddress =
+            "https://" + loginServerAddress.removePrefix("https://").removePrefix("http://")
 
         //Updating current user token
         retrieveCurrentToken()

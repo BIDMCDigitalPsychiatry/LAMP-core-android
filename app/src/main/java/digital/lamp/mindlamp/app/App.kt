@@ -49,6 +49,10 @@ class App: Application(), Configuration.Provider {
             directBootContext,
             AppKeys.APP_PREF_NAME
         )
+        // Plain http is turned off (usesCleartextTraffic), so move a saved http:// server address to https
+        AppState.session.serverAddress.takeIf { it.startsWith("http://") }?.let {
+            AppState.session.serverAddress = "https://" + it.removePrefix("http://")
+        }
         // Register the Bearer-token refresh handler before any LAMP API client
         // is built (the OkHttp client is lazily created from ApiClient.builder).
         ApiClient.builder.authenticator(TokenAuthenticator())
